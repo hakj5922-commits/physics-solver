@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: physics-solver-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: FRONTEND_ORIGINS
+        value: https://physics-solver-web.onrender.com
+
+  - type: web
+    name: physics-solver-web
+    runtime: static
+    buildCommand: echo "No frontend build required"
+    staticPublishPath: ./frontend
